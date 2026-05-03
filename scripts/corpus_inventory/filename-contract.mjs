@@ -47,3 +47,106 @@ function assertContract(condition, code, message, details) {
  * @param {unknown} filename
  * @param {{ minYear?: number, maxYear?: number, allowLegacy?: boolean }} [options]
  */
+export function parseCorpusFilename(filename, options = {}) {
+  const minYear = options.minYear ?? DEFAULT_MIN_YEAR;
+  const maxYear = options.maxYear ?? DEFAULT_MAX_YEAR;
+  const allowLegacy = options.allowLegacy ?? true;
+
+  assertContract(
+    typeof filename === 'string' && filename.length > 0,
+    ERROR_CODES.INVALID_INPUT,
+    'Filename must be a non-empty string',
+    { filename },
+  );
+  assertContract(
+    !/[\\/\0]/.test(filename),
+    ERROR_CODES.UNSAFE_FILENAME,
+    'Filename must be a bare basename without path separators or NUL',
+    { filename },
+  );
+  assertContract(
+    !/[\u0000-\u001f\u007f]/.test(filename),
+    ERROR_CODES.CONTROL_CHARACTER,
+    'Filename contains control characters',
+    { filename },
+  );
+  assertContract(
+    filename.endsWith(EXTENSION),
+    ERROR_CODES.INVALID_EXTENSION,
+    `Filename must end with lowercase "${EXTENSION}"`,
+    { filename },
+  );
+
+  const stem = filename.slice(0, -EXTENSION.length);
+  assertContract(stem.length > 0, ERROR_CODES.EMPTY_FIELD, 'Filename stem is empty', { filename });
+
+  const colonIndex = stem.indexOf(COLON);
+  assertContract(
+    colonIndex > 0,
+    ERROR_CODES.MISSING_SEPARATOR,
+    `Filename must contain fullwidth colon "${COLON}" after the section`,
+    { filename },
+  );
+
+  const head = stem.slice(0, colonIndex);
+  const tail = stem.slice(colonIndex + COLON.length);
+  const yearMatch = /^(\d{4})(.+)$/.exec(head);
+
+  let year = null;
+  let section;
+  if (yearMatch) {
+    year = Number(yearMatch[1]);
+    section = yearMatch[2];
+    assertContract(
+      Number.isInteger(year) && year >= minYear && year <= maxYear,
+      ERROR_CODES.INVALID_YEAR,
+      `Year must be a 4-digit number between ${minYear} and ${maxYear}`,
+      { filename, year },
+    );
+  } else {
+    assertContract(
+      allowLegacy,
+      ERROR_CODES.INVALID_METADATA,
+      'Year prefix is missing and legacy filenames are disallowed',
+      { filename, head },
+    );
+    section = head;
+  }
+
+  const dashIndex = tail.lastIndexOf(SOURCE_SEPARATOR);
+  assertContract(
+    dashIndex > 0,
+    ERROR_CODES.MISSING_SEPARATOR,
+    `Tail must contain "${SOURCE_SEPARATOR}" separating topic and source`,
+    { filename, tail },
+  );
+
+  const topic = tail.slice(0, dashIndex);
+  const source = tail.slice(dashIndex + SOURCE_SEPARATOR.length);
+
+  for (const [field, value] of Object.entries({ section, topic, source })) {
+    assertContract(
+      value.length > 0 && value.trim() === value,
+      ERROR_CODES.EMPTY_FIELD,
+      `Field "${field}" must be non-empty and have no leading/trailing whitespace`,
+      { filename, field, value },
+    );
+    assertContract(
+      !value.includes(COLON),
+      ERROR_CODES.INVALID_METADATA,
+      `Field "${field}" must not contain "${COLON}"`,
+      { filename, field, value },
+    );
+  }
+
+  return {
+    filename,
+    originalPath: filename,
+    year,
+    section,
+    topic,
+    source,
+    title: topic,
+    legacy: year === null,
+  };
+}
