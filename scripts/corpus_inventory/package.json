@@ -1,0 +1,21 @@
+{
+  "name": "corpus-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Filename contract parser and checksum manifest generator for the root Markdown corpus",
+  "exports": {
+    ".": "./inventory.mjs",
+    "./contract": "./filename-contract.mjs",
+    "./cli": "./cli.mjs"
+  },
+  "scripts": {
+    "generate": "CORPUS_INVENTORY_CLI=1 node cli.mjs generate",
+    "validate": "CORPUS_INVENTORY_CLI=1 node cli.mjs validate",
+    "parse": "CORPUS_INVENTORY_CLI=1 node cli.mjs parse",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
