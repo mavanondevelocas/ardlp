@@ -150,3 +150,47 @@ export function parseCorpusFilename(filename, options = {}) {
     legacy: year === null,
   };
 }
+
+/**
+ * Serialize structured metadata back to a canonical filename.
+ * @param {{ year?: number | null, section: string, topic: string, source: string }} parts
+ */
+export function formatCorpusFilename(parts) {
+  const { year = null, section, topic, source } = parts ?? {};
+  assertContract(
+    typeof section === 'string' && section.length > 0,
+    ERROR_CODES.EMPTY_FIELD,
+    'section is required',
+    { parts },
+  );
+  assertContract(
+    typeof topic === 'string' && topic.length > 0,
+    ERROR_CODES.EMPTY_FIELD,
+    'topic is required',
+    { parts },
+  );
+  assertContract(
+    typeof source === 'string' && source.length > 0 && !source.includes(SOURCE_SEPARATOR),
+    ERROR_CODES.EMPTY_FIELD,
+    'source is required and must not contain a hyphen',
+    { parts },
+  );
+  for (const [field, value] of Object.entries({ section, topic, source })) {
+    assertContract(
+      value.trim() === value && !/[\\/\0：\u0000-\u001f\u007f]/.test(value),
+      ERROR_CODES.UNSAFE_FILENAME,
+      `Field "${field}" contains unsafe characters or surrounding whitespace`,
+      { field, value },
+    );
+  }
+  if (year !== null && year !== undefined) {
+    assertContract(
+      Number.isInteger(year) && String(year).length === 4 && year >= DEFAULT_MIN_YEAR && year <= DEFAULT_MAX_YEAR,
+      ERROR_CODES.INVALID_YEAR,
+      `year must be a 4-digit integer between ${DEFAULT_MIN_YEAR} and ${DEFAULT_MAX_YEAR}`,
+      { year },
+    );
+  }
+  const head = year === null || year === undefined ? section : `${year}${section}`;
+  return `${head}${COLON}${topic}${SOURCE_SEPARATOR}${source}${EXTENSION}`;
+}
