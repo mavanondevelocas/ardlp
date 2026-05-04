@@ -42,3 +42,47 @@ export function compareEntries(a, b) {
     a.originalPath.localeCompare(b.originalPath)
   );
 }
+
+/**
+ * Build one manifest entry from a root-level Markdown file.
+ *
+ * @param {object} params
+ * @param {string} params.rootDir Absolute path to the corpus root directory.
+ * @param {string} params.filename Bare basename of the Markdown file.
+ * @param {Buffer | string} params.content Raw file content.
+ * @param {object} [params.options]
+ */
+export function buildInventoryEntry({ rootDir, filename, content, options = {} }) {
+  const parsed = parseCorpusFilename(filename, options);
+  const buffer = Buffer.isBuffer(content) ? content : Buffer.from(content);
+  const contentText = buffer.toString('utf8');
+  const checksum = sha256(buffer);
+  const canonicalFilename = formatCorpusFilename(parsed);
+
+  return {
+    id: slugify(canonicalFilename),
+    originalPath: parsed.originalPath,
+    year: parsed.year,
+    section: parsed.section,
+    topic: parsed.topic,
+    title: parsed.title,
+    source: parsed.source,
+    contentTitle: extractContentTitle(contentText),
+    checksum,
+    size: buffer.length,
+    legacy: parsed.legacy,
+    canonicalFilename,
+    targetPath: null,
+  };
+}
+
+/**
+ * Scan a directory (non-recursive by default) for Markdown files and build the manifest.
+ *
+ * @param {object} params
+ * @param {string} [params.rootDir] Directory to scan; defaults to process.cwd().
+ * @param {boolean} [params.recursive=false] Include nested Markdown files.
+ * @param {object} [params.options] Options forwarded to parseCorpusFilename.
+ * @param {boolean} [params.readContent=true] Read file bytes for checksums.
+ * @param {string} [params.generatedAt] Override timestamp for deterministic tests.
+ */
