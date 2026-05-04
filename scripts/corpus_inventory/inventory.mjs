@@ -86,3 +86,59 @@ export function buildInventoryEntry({ rootDir, filename, content, options = {} }
  * @param {boolean} [params.readContent=true] Read file bytes for checksums.
  * @param {string} [params.generatedAt] Override timestamp for deterministic tests.
  */
+export async function generateManifest({
+  rootDir = process.cwd(),
+  recursive = false,
+  options = {},
+  readContent = true,
+  generatedAt,
+} = {}) {
+  const absRoot = resolve(rootDir);
+  const names = await collectMarkdownNames(absRoot, recursive);
+  const entries = [];
+  const errors = [];
+
+  for (const name of names) {
+    try {
+      const buffer = readContent ? await readFile(join(absRoot, name)) : Buffer.alloc(0);
+      entries.push(buildInventoryEntry({ rootDir: absRoot, filename: name, content: buffer, options }));
+    } catch (error) {
+      errors.push({
+        originalPath: name,
+        code: error instanceof CorpusContractError ? error.code : ERROR_CODES.INVALID_METADATA,
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  entries.sort(compareEntries);
+  errors.sort((a, b) => a.originalPath.localeCompare(b.originalPath));
+
+  const ids = new Set();
+  const duplicates = [];
+  for (const entry of entries) {
+    if (ids.has(entry.id)) duplicates.push(entry.id);
+    ids.add(entry.id);
+  }
+
+  return {
+    schemaVersion: MANIFEST_SCHEMA_VERSION,
+    contractVersion: CONTRACT_VERSION,
+    generatedAt: generatedAt ?? new Date().toISOString(),
+    rootDir: relative(process.cwd(), absRoot) || '.',
+    summary: {
+      totalMarkdown: names.length,
+      indexed: entries.length,
+      failed: errors.length,
+      legacy: entries.filter((e) => e.legacy).length,
+      years: countBy(entries, (e) => (e.year === null ? 'legacy' : String(e.year))),
+      sources: countBy(entries, (e) => e.source),
+      sections: countBy(entries, (e) => e.section),
+      duplicateIds: duplicates,
+      checksumAlgorithm: 'sha256',
+    },
+    entries,
+    errors,
+  };
+}
+
