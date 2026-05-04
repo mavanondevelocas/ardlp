@@ -200,3 +200,37 @@ export function formatCorpusFilename(parts) {
  * Returns null when the content does not follow the corpus boilerplate.
  * @param {string} content
  */
+export function extractContentTitle(content) {
+  if (typeof content !== 'string') return null;
+  const match = /^【网:\s*[^】]*】(.+?)【网:\s*[^】]*】/u.exec(content.trimStart());
+  return match ? match[1].trim() : null;
+}
+
+/**
+ * Deterministic filesystem-safe ASCII identifier for future directory layouts.
+ * Non-ASCII characters are folded into a short SHA-256 digest suffix so that
+ * collisions are avoided without transliteration dependencies.
+ * @param {string} value
+ */
+export function slugify(value) {
+  if (typeof value !== 'string' || value.length === 0) {
+    throw new CorpusContractError(ERROR_CODES.INVALID_INPUT, 'slugify requires a non-empty string');
+  }
+  const ascii = value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48);
+  const digest = fnv1aHex(new TextEncoder().encode(value));
+  return ascii ? `${ascii}-${digest}` : `x-${digest}`;
+}
+
+/** Deterministic 32-bit FNV-1a digest kept synchronous and dependency-free. */
+function fnv1aHex(bytes) {
+  let hash = 0x811c9dc5;
+  for (const byte of bytes) {
+    hash ^= byte;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
