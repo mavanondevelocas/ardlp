@@ -142,3 +142,31 @@ export async function generateManifest({
   };
 }
 
+async function collectMarkdownNames(rootDir, recursive) {
+  const dirs = [rootDir];
+  const found = [];
+  while (dirs.length > 0) {
+    const current = dirs.shift();
+    const dirents = await readdir(current, { withFileTypes: true });
+    for (const dirent of dirents) {
+      const full = join(current, dirent.name);
+      if (dirent.isDirectory()) {
+        if (recursive) dirs.push(full);
+      } else if (dirent.isFile() && dirent.name.endsWith(EXTENSION)) {
+        found.push(relative(rootDir, full).split(sep).join('/'));
+      }
+    }
+  }
+  return found.sort();
+}
+
+function countBy(items, keyFn) {
+  const counts = {};
+  for (const item of items) {
+    const key = keyFn(item);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  return Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** Validate the manifest schema, invariants, and checksums against files on disk. */
