@@ -194,3 +194,9 @@ export function formatCorpusFilename(parts) {
   const head = year === null || year === undefined ? section : `${year}${section}`;
   return `${head}${COLON}${topic}${SOURCE_SEPARATOR}${source}${EXTENSION}`;
 }
+
+/**
+ * Extract the article title embedded between the first pair of 【网: ...】 markers.
+ * Returns null when the content does not follow the corpus boilerplate.
+ * @param {string} content
+ */
