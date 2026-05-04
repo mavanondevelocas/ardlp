@@ -170,3 +170,74 @@ function countBy(items, keyFn) {
 }
 
 /** Validate the manifest schema, invariants, and checksums against files on disk. */
+export async function validateManifest(manifest, { rootDir = process.cwd() } = {}) {
+  const issues = [];
+  if (!manifest || typeof manifest !== 'object') {
+    return { ok: false, issues: [{ code: ERROR_CODES.INVALID_INPUT, message: 'Manifest must be an object' }] };
+  }
+  if (manifest.schemaVersion !== MANIFEST_SCHEMA_VERSION) {
+    issues.push({ code: ERROR_CODES.INVALID_METADATA, message: `Unsupported schemaVersion: ${manifest.schemaVersion}` });
+  }
+  if (manifest.contractVersion !== CONTRACT_VERSION) {
+    issues.push({ code: ERROR_CODES.INVALID_METADATA, message: `Unsupported contractVersion: ${manifest.contractVersion}` });
+  }
+  if (!Array.isArray(manifest.entries)) {
+    return { ok: false, issues: [...issues, { code: ERROR_CODES.INVALID_INPUT, message: 'entries must be an array' }] };
+  }
+  const absRoot = resolve(rootDir);
+  const seenPaths = new Set();
+  const seenIds = new Set();
+  for (const [index, entry] of manifest.entries.entries()) {
+    const context = { index, originalPath: entry?.originalPath };
+    if (!entry || typeof entry !== 'object') {
+      issues.push({ ...context, code: ERROR_CODES.INVALID_INPUT, message: 'Entry must be an object' });
+      continue;
+    }
+    if (seenPaths.has(entry.originalPath)) {
+      issues.push({ ...context, code: ERROR_CODES.INVALID_METADATA, message: `Duplicate path: ${entry.originalPath}` });
+    }
+    seenPaths.add(entry.originalPath);
+    if (seenIds.has(entry.id)) {
+      issues.push({ ...context, code: ERROR_CODES.INVALID_METADATA, message: `Duplicate id: ${entry.id}` });
+    }
+    seenIds.add(entry.id);
+
+    try {
+      const parsed = parseCorpusFilename(entry.originalPath);
+      if (
+        parsed.year !== entry.year ||
+        parsed.section !== entry.section ||
+        parsed.topic !== entry.topic ||
+        parsed.source !== entry.source ||
+        parsed.title !== entry.title
+      ) {
+        issues.push({ ...context, code: ERROR_CODES.INVALID_METADATA, message: 'Entry metadata disagrees with filename' });
+      }
+    } catch (error) {
+      issues.push({ ...context, code: error.code ?? ERROR_CODES.INVALID_METADATA, message: error.message });
+    }
+
+    const filePath = entry.targetPath ?? entry.originalPath;
+    try {
+      const buffer = await readFile(resolve(absRoot, filePath));
+      const actual = sha256(buffer);
+      if (actual !== entry.checksum) {
+        issues.push({ ...context, code: ERROR_CODES.INVALID_METADATA, message: `Checksum mismatch for ${filePath}` });
+      }
+      if (buffer.length !== entry.size) {
+        issues.push({ ...context, code: ERROR_CODES.INVALID_METADATA, message: `Size mismatch for ${filePath}` });
+      }
+    } catch (error) {
+      issues.push({ ...context, code: ERROR_CODES.INVALID_INPUT, message: `Unreadable file ${filePath}: ${error.message}` });
+    }
+  }
+  return { ok: issues.length === 0, issues };
+}
+
+/** Write manifest JSON with stable formatting and a trailing newline. */
+export async function writeManifest(manifest, outputPath = DEFAULT_MANIFEST_PATH) {
+  const target = resolve(outputPath);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  return target;
+}
