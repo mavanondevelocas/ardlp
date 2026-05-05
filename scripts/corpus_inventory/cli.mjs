@@ -42,3 +42,46 @@ function usage() {
     '  --manifest <file>  Manifest input path for validate',
   ].join('\n');
 }
+
+export async function main(argv = process.argv.slice(2)) {
+  const [command, ...rest] = argv;
+  const options = readOptions(rest);
+  const rootDir = typeof options.root === 'string' ? resolve(options.root) : process.cwd();
+
+  if (command === 'parse') {
+    const target = rest.find((arg) => !arg.startsWith('--'));
+    if (!target) throw new Error('parse requires a filename argument');
+    const parsed = parseCorpusFilename(target);
+    process.stdout.write(`${JSON.stringify(parsed, null, 2)}\n`);
+    return 0;
+  }
+
+  if (command === 'generate') {
+    const out = typeof options.out === 'string' ? options.out : DEFAULT_MANIFEST_PATH;
+    const manifest = await generateManifest({ rootDir });
+    await writeManifest(manifest, out);
+    process.stdout.write(
+      `Indexed ${manifest.summary.indexed}/${manifest.summary.totalMarkdown} files ` +
+        `(${manifest.summary.failed} contract errors, ${manifest.summary.legacy} legacy) -> ${out}\n`,
+    );
+    return manifest.summary.failed > 0 ? 1 : 0;
+  }
+
+  if (command === 'validate') {
+    const manifestPath = typeof options.manifest === 'string' ? options.manifest : DEFAULT_MANIFEST_PATH;
+    const manifest = JSON.parse(await readFile(resolve(manifestPath), 'utf8'));
+    const result = await validateManifest(manifest, { rootDir });
+    if (result.ok) {
+      process.stdout.write(`Manifest OK: ${manifest.entries.length} entries verified.\n`);
+      return 0;
+    }
+    process.stderr.write(`Manifest invalid: ${result.issues.length} issue(s)\n`);
+    for (const issue of result.issues.slice(0, 25)) {
+      process.stderr.write(`  - ${issue.originalPath ?? '(manifest)'}: ${issue.message}\n`);
+    }
+    return 1;
+  }
+
+  process.stdout.write(`${usage()}\n`);
+  return command === undefined || command === '--help' || command === '-h' ? 0 : 1;
+}
