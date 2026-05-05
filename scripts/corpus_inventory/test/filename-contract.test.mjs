@@ -23,3 +23,39 @@ test('parses canonical year-prefixed filename with single hyphen', () => {
     legacy: false,
   });
 });
+
+test('parses 2025 baseline file', () => {
+  const result = parseCorpusFilename('2025重点归纳：快盈app官方版下载-脉脉日报.md');
+  assert.equal(result.year, 2025);
+  assert.equal(result.section, '重点归纳');
+  assert.equal(result.topic, '快盈app官方版下载');
+  assert.equal(result.source, '脉脉日报');
+});
+
+test('uses the last hyphen so hyphenated topics stay intact', () => {
+  const result = parseCorpusFilename('2026一分钟全攻略：乐盈彩票-官方welcome-阿里巴巴读图.md');
+  assert.equal(result.topic, '乐盈彩票-官方welcome');
+  assert.equal(result.source, '阿里巴巴读图');
+});
+
+test('supports triple-hyphen topics', () => {
+  const result = parseCorpusFilename('2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频.md');
+  assert.equal(result.topic, '百度乐彩-welcome娱乐大厅');
+  assert.equal(result.source, '虎扑视频');
+});
+
+test('parses legacy filenames without a year prefix', () => {
+  const result = parseCorpusFilename('一分钟精选：腾讯分分彩入口-界面财报.md');
+  assert.equal(result.year, null);
+  assert.equal(result.legacy, true);
+  assert.equal(result.section, '一分钟精选');
+  assert.equal(result.topic, '腾讯分分彩入口');
+  assert.equal(result.source, '界面财报');
+});
+
+test('legacy filenames can be rejected when strict mode is requested', () => {
+  assert.throws(
+    () => parseCorpusFilename('一分钟精选：腾讯分分彩入口-界面财报.md', { allowLegacy: false }),
+    (err) => err instanceof CorpusContractError && err.code === ERROR_CODES.INVALID_METADATA,
+  );
+});
