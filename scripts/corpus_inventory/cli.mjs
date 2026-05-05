@@ -85,3 +85,12 @@ export async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${usage()}\n`);
   return command === undefined || command === '--help' || command === '-h' ? 0 : 1;
 }
+
+// The host environment may invoke Node without argv[1]; use an explicit env opt-in
+// for direct execution to avoid false negatives in that case.
+if (process.env.CORPUS_INVENTORY_CLI === '1') {
+  main().catch((error) => {
+    process.stderr.write(`Error: ${error.message}\n`);
+    process.exitCode = 1;
+  });
+}
