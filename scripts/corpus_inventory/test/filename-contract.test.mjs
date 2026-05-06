@@ -91,3 +91,21 @@ test('rejects invalid input types, paths, extensions and control characters', ()
     );
   }
 });
+
+test('rejects malformed separators and empty fields', () => {
+  const cases = [
+    ['2026窗口环球购彩-顺丰解密.md', ERROR_CODES.MISSING_SEPARATOR],
+    ['：环球购彩-顺丰解密.md', ERROR_CODES.MISSING_SEPARATOR],
+    ['2026窗口：顺丰解密.md', ERROR_CODES.MISSING_SEPARATOR],
+    ['2026窗口：-顺丰解密.md', ERROR_CODES.EMPTY_FIELD],
+    ['2026窗口：环球购彩-.md', ERROR_CODES.EMPTY_FIELD],
+    ['2026窗口： 环球购彩-顺丰解密.md', ERROR_CODES.EMPTY_FIELD],
+  ];
+  for (const [input, code] of cases) {
+    assert.throws(
+      () => parseCorpusFilename(input),
+      (err) => err instanceof CorpusContractError && err.code === code,
+      `Expected ${code} for ${input}`,
+    );
+  }
+});
