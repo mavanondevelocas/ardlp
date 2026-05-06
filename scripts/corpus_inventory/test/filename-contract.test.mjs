@@ -59,3 +59,35 @@ test('legacy filenames can be rejected when strict mode is requested', () => {
     (err) => err instanceof CorpusContractError && err.code === ERROR_CODES.INVALID_METADATA,
   );
 });
+
+test('canonical format round-trips through parse and format', () => {
+  const original = '2026第一汇总：乐彩网软件官方下载-新浪慧眼.md';
+  assert.equal(formatCorpusFilename(parseCorpusFilename(original)), original);
+  assert.equal(CONTRACT_VERSION, 1);
+});
+
+test('formatCorpusFilename emits legacy names when year is null', () => {
+  assert.equal(
+    formatCorpusFilename({ year: null, section: '窗口', topic: '环球购彩', source: '顺丰解密' }),
+    '窗口：环球购彩-顺丰解密.md',
+  );
+});
+
+test('rejects invalid input types, paths, extensions and control characters', () => {
+  const cases = [
+    [null, ERROR_CODES.INVALID_INPUT],
+    ['', ERROR_CODES.INVALID_INPUT],
+    ['2026窗口：环球购彩-顺丰解密.md/../x', ERROR_CODES.UNSAFE_FILENAME],
+    ['sub/2026窗口：环球购彩-顺丰解密.md', ERROR_CODES.UNSAFE_FILENAME],
+    ['2026窗口：环球购彩-顺丰解密.txt', ERROR_CODES.INVALID_EXTENSION],
+    ['2026窗口：环球购彩-顺丰解密.MD', ERROR_CODES.INVALID_EXTENSION],
+    ['2026窗口：环球购彩-\n顺丰解密.md', ERROR_CODES.CONTROL_CHARACTER],
+  ];
+  for (const [input, code] of cases) {
+    assert.throws(
+      () => parseCorpusFilename(input),
+      (err) => err instanceof CorpusContractError && err.code === code,
+      `Expected ${code} for ${JSON.stringify(input)}`,
+    );
+  }
+});
