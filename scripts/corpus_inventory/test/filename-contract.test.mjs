@@ -109,3 +109,39 @@ test('rejects malformed separators and empty fields', () => {
     );
   }
 });
+
+test('validates year bounds and formatCorpusFilename fields', () => {
+  assert.throws(
+    () => parseCorpusFilename('1999窗口：环球购彩-顺丰解密.md'),
+    (err) => err.code === ERROR_CODES.INVALID_YEAR,
+  );
+  assert.throws(
+    () => parseCorpusFilename('2200窗口：环球购彩-顺丰解密.md'),
+    (err) => err.code === ERROR_CODES.INVALID_YEAR,
+  );
+  assert.throws(
+    () => formatCorpusFilename({ year: 2026.5, section: '窗口', topic: '环球购彩', source: '顺丰解密' }),
+    (err) => err.code === ERROR_CODES.INVALID_YEAR,
+  );
+  assert.throws(
+    () => formatCorpusFilename({ year: 2026, section: '窗口', topic: '环球购彩', source: 'a-b' }),
+    (err) => err.code === ERROR_CODES.EMPTY_FIELD,
+  );
+});
+
+test('extractContentTitle reads the embedded title between 网 markers', () => {
+  const content = '【网: ❻❼𝙃𝙁·𝘾𝘾】快盈app官方版下载【网: 𝙃𝙁❾❾·𝘾𝘾】\n\n正文';
+  assert.equal(extractContentTitle(content), '快盈app官方版下载');
+  assert.equal(extractContentTitle('plain text'), null);
+  assert.equal(extractContentTitle(null), null);
+});
+
+test('slugify is deterministic, ASCII-safe, and collision-resistant', () => {
+  const a = slugify('2026窗口：环球购彩-官方入口-顺丰解密.md');
+  const b = slugify('2026窗口：环球购彩-官方入口-顺丰解密.md');
+  const c = slugify('2026窗口：环球购彩-官方入口-新浪解密.md');
+  assert.equal(a, b);
+  assert.notEqual(a, c);
+  assert.match(a, /^[a-z0-9-]+$/);
+  assert.throws(() => slugify(''), { code: ERROR_CODES.INVALID_INPUT });
+});
