@@ -46,3 +46,27 @@ test('generates manifest with checksums, metadata, and summary counts', async ()
     assert.equal(result.ok, true, JSON.stringify(result.issues));
   });
 });
+
+test('records contract failures without aborting the whole scan', async () => {
+  await withTempDir(async (dir) => {
+    await writeFile(join(dir, '2026合法：主题-来源.md'), 'a', 'utf8');
+    await writeFile(join(dir, '非法文件.md'), 'b', 'utf8');
+    const manifest = await generateManifest({ rootDir: dir });
+    assert.equal(manifest.summary.indexed, 1);
+    assert.equal(manifest.summary.failed, 1);
+    assert.equal(manifest.errors[0].originalPath, '非法文件.md');
+    assert.equal(manifest.errors[0].code, 'MISSING_SEPARATOR');
+  });
+});
+
+test('handles legacy files as unknown-year entries', async () => {
+  await withTempDir(async (dir) => {
+    await writeFile(join(dir, '一分钟精选：腾讯分分彩入口-界面财报.md'), 'x', 'utf8');
+    const manifest = await generateManifest({ rootDir: dir });
+    assert.equal(manifest.summary.legacy, 1);
+    assert.equal(manifest.entries[0].year, null);
+    assert.equal(manifest.entries[0].legacy, true);
+    assert.deepEqual(manifest.summary.years, { legacy: 1 });
+    assert.equal((await validateManifest(manifest, { rootDir: dir })).ok, true);
+  });
+});
