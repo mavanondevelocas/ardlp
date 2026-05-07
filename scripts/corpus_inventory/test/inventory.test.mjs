@@ -18,3 +18,31 @@ test('sha256 matches known digest', () => {
   assert.equal(sha256('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
   assert.equal(sha256(Buffer.from('abc')), sha256('abc'));
 });
+
+test('generates manifest with checksums, metadata, and summary counts', async () => {
+  await withTempDir(async (dir) => {
+    const name = '2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯.md';
+    const body = '【网: ❻❼𝙃𝙁·𝘾𝘾】凤凰彩票9681彩票APP下载安装【网: 𝙃𝙁❾❾·𝘾𝘾】\n正文';
+    await writeFile(join(dir, name), body, 'utf8');
+    await writeFile(join(dir, 'README.md'), 'ignored, not a corpus document', 'utf8');
+
+    const manifest = await generateManifest({ rootDir: dir, generatedAt: '2026-06-27T00:00:00.000Z' });
+    assert.equal(manifest.summary.totalMarkdown, 1);
+    assert.equal(manifest.summary.indexed, 1);
+    assert.equal(manifest.summary.failed, 0);
+    assert.equal(manifest.summary.legacy, 0);
+    assert.equal(manifest.summary.checksumAlgorithm, 'sha256');
+    assert.deepEqual(manifest.summary.years, { '2026': 1 });
+    assert.deepEqual(manifest.summary.sources, { '谷歌时讯': 1 });
+    assert.equal(manifest.generatedAt, '2026-06-27T00:00:00.000Z');
+    assert.equal(manifest.entries[0].originalPath, name);
+    assert.equal(manifest.entries[0].title, '凤凰彩票9681彩票APP下载安装');
+    assert.equal(manifest.entries[0].contentTitle, '凤凰彩票9681彩票APP下载安装');
+    assert.equal(manifest.entries[0].checksum, sha256(body));
+    assert.equal(manifest.entries[0].size, Buffer.byteLength(body));
+    assert.equal(manifest.entries[0].targetPath, null);
+
+    const result = await validateManifest(manifest, { rootDir: dir });
+    assert.equal(result.ok, true, JSON.stringify(result.issues));
+  });
+});
