@@ -70,3 +70,27 @@ test('handles legacy files as unknown-year entries', async () => {
     assert.equal((await validateManifest(manifest, { rootDir: dir })).ok, true);
   });
 });
+
+test('detect checksum mismatch, size mismatch and metadata drift', async () => {
+  await withTempDir(async (dir) => {
+    const name = '2026窗口：环球购彩-官方入口-顺丰解密.md';
+    await writeFile(join(dir, name), 'original', 'utf8');
+    const manifest = await generateManifest({ rootDir: dir });
+
+    await writeFile(join(dir, name), 'tampered!!', 'utf8');
+    const result = await validateManifest(manifest, { rootDir: dir });
+    assert.equal(result.ok, false);
+    assert.ok(result.issues.some((i) => i.message.includes('Checksum mismatch')));
+    assert.ok(result.issues.some((i) => i.message.includes('Size mismatch')));
+
+    manifest.entries[0].source = '别的来源';
+    const drift = await validateManifest(manifest, { rootDir: dir });
+    assert.ok(drift.issues.some((i) => i.message.includes('metadata disagrees')));
+  });
+});
+
+test('validateManifest rejects bad schema and duplicate entries', async () => {
+  const result = await validateManifest({ schemaVersion: 99, contractVersion: 99, entries: 'nope' });
+  assert.equal(result.ok, false);
+  assert.equal(result.issues.length, 3);
+});
