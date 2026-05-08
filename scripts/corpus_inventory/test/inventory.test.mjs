@@ -94,3 +94,30 @@ test('validateManifest rejects bad schema and duplicate entries', async () => {
   assert.equal(result.ok, false);
   assert.equal(result.issues.length, 3);
 });
+
+test('writeManifest persists stable JSON and compareEntries sorts deterministically', async () => {
+  await withTempDir(async (dir) => {
+    const out = join(dir, 'nested', 'manifest.json');
+    const manifest = await generateManifest({ rootDir: dir, generatedAt: '2026-06-27T00:00:00.000Z' });
+    await writeManifest(manifest, out);
+    assert.equal(await readFile(out, 'utf8'), `${JSON.stringify(manifest, null, 2)}\n`);
+
+    const a = { year: 2025, section: '甲', topic: 'x', source: 's', originalPath: 'a' };
+    const b = { year: 2026, section: '甲', topic: 'x', source: 's', originalPath: 'b' };
+    const c = { year: null, section: '甲', topic: 'x', source: 's', originalPath: 'c' };
+    assert.ok(compareEntries(a, b) < 0);
+    assert.ok(compareEntries(b, c) < 0);
+  });
+});
+
+test('checks the real repository baseline manifest against working files', async () => {
+  const manifest = JSON.parse(await readFile('config/corpus-manifest.json', 'utf8'));
+  assert.equal(manifest.summary.indexed, 500);
+  assert.equal(manifest.summary.failed, 0);
+  assert.equal(manifest.summary.legacy, 4);
+  assert.deepEqual(manifest.summary.duplicateIds, []);
+  assert.equal(manifest.summary.years['2026'], 495);
+  assert.equal(manifest.summary.years['2025'], 1);
+  const result = await validateManifest(manifest);
+  assert.equal(result.ok, true, JSON.stringify(result.issues.slice(0, 5)));
+});
