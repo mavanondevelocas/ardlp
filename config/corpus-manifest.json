@@ -1,17 +1,19 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "contractVersion": 1,
-  "generatedAt": "2026-12-26T19:32:32.110Z",
-  "rootDir": ".",
+  "layoutVersion": 2,
+  "generatedAt": "2026-12-26T19:35:11.330Z",
+  "rootDir": "docs/corpus",
   "summary": {
     "totalMarkdown": 500,
     "indexed": 500,
     "failed": 0,
     "legacy": 4,
+    "normalized": 0,
     "years": {
       "2025": 1,
       "2026": 495,
-      "legacy": 4
+      "undated": 4
     },
     "sources": {
       "360": 1,
@@ -966,7 +968,12 @@
     {
       "id": "2025-app-md-beab1d7e",
       "originalPath": "2025重点归纳：快盈app官方版下载-脉脉日报.md",
+      "targetPath": "docs/corpus/2025/重点归纳/2025重点归纳：快盈app官方版下载-脉脉日报.md",
+      "displayTitle": "2025重点归纳：快盈app官方版下载-脉脉日报",
+      "normalizedFilename": "2025重点归纳：快盈app官方版下载-脉脉日报.md",
+      "normalized": false,
       "year": 2025,
+      "bucket": "2025",
       "section": "重点归纳",
       "topic": "快盈app官方版下载",
       "title": "快盈app官方版下载",
@@ -975,13 +982,17 @@
       "checksum": "ab7c9ecfb995bd01e0b3bb28b83dccf0f4b4b8edfb2005fa3880be65a96e04e9",
       "size": 14166,
       "legacy": false,
-      "canonicalFilename": "2025重点归纳：快盈app官方版下载-脉脉日报.md",
-      "targetPath": null
+      "canonicalFilename": "2025重点归纳：快盈app官方版下载-脉脉日报.md"
     },
     {
       "id": "2026-app-md-465c934f",
       "originalPath": "2026百度规则：发彩网APP官方入口-优酷收藏.md",
+      "targetPath": "docs/corpus/2026/百度规则/2026百度规则：发彩网APP官方入口-优酷收藏.md",
+      "displayTitle": "2026百度规则：发彩网APP官方入口-优酷收藏",
+      "normalizedFilename": "2026百度规则：发彩网APP官方入口-优酷收藏.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "百度规则",
       "topic": "发彩网APP官方入口",
       "title": "发彩网APP官方入口",
@@ -990,13 +1001,17 @@
       "checksum": "5b452d1b7bee7e1d6ea961128c0c298b95ec3ef6d9f00ce4c168da0e6a181555",
       "size": 14166,
       "legacy": false,
-      "canonicalFilename": "2026百度规则：发彩网APP官方入口-优酷收藏.md",
-      "targetPath": null
+      "canonicalFilename": "2026百度规则：发彩网APP官方入口-优酷收藏.md"
     },
     {
       "id": "2026-365-md-fa8ef674",
       "originalPath": "2026百度小说：速发365国际彩票-快手众测.md",
+      "targetPath": "docs/corpus/2026/百度小说/2026百度小说：速发365国际彩票-快手众测.md",
+      "displayTitle": "2026百度小说：速发365国际彩票-快手众测",
+      "normalizedFilename": "2026百度小说：速发365国际彩票-快手众测.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "百度小说",
       "topic": "速发365国际彩票",
       "title": "速发365国际彩票",
@@ -1005,13 +1020,17 @@
       "checksum": "1e45b9441b20fcf24d449fdc1a51428477a337b27d1cbe88606beadf94c9d61a",
       "size": 14145,
       "legacy": false,
-      "canonicalFilename": "2026百度小说：速发365国际彩票-快手众测.md",
-      "targetPath": null
+      "canonicalFilename": "2026百度小说：速发365国际彩票-快手众测.md"
     },
     {
       "id": "2026-welcome-md-c5324b54",
       "originalPath": "2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频.md",
+      "targetPath": "docs/corpus/2026/百科典綱/2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频.md",
+      "displayTitle": "2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频",
+      "normalizedFilename": "2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "百科典綱",
       "topic": "百度乐彩-welcome娱乐大厅",
       "title": "百度乐彩-welcome娱乐大厅",
@@ -1020,13 +1039,17 @@
       "checksum": "09cff914abea3fa4aac11da04ea9b3cf86252749c0d553ff9d3d6683e94bb6fa",
       "size": 14222,
       "legacy": false,
-      "canonicalFilename": "2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频.md",
-      "targetPath": null
+      "canonicalFilename": "2026百科典綱：百度乐彩-welcome娱乐大厅-虎扑视频.md"
     },
     {
       "id": "2026-md-32305f42",
       "originalPath": "2026百科鳳策：恒彩手机版恒彩-京东解密.md",
+      "targetPath": "docs/corpus/2026/百科鳳策/2026百科鳳策：恒彩手机版恒彩-京东解密.md",
+      "displayTitle": "2026百科鳳策：恒彩手机版恒彩-京东解密",
+      "normalizedFilename": "2026百科鳳策：恒彩手机版恒彩-京东解密.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "百科鳳策",
       "topic": "恒彩手机版恒彩",
       "title": "恒彩手机版恒彩",
@@ -1035,13 +1058,17 @@
       "checksum": "a1f2eec836001be3eadfc3b7142f1e67f514d21073931cf5688daa19864ced1a",
       "size": 14145,
       "legacy": false,
-      "canonicalFilename": "2026百科鳳策：恒彩手机版恒彩-京东解密.md",
-      "targetPath": null
+      "canonicalFilename": "2026百科鳳策：恒彩手机版恒彩-京东解密.md"
     },
     {
       "id": "2026-30cc-md-0a76d956",
       "originalPath": "2026百科精讲：30cc娱乐游戏大厅最新版本更新内容-网易要闻.md",
+      "targetPath": "docs/corpus/2026/百科精讲/2026百科精讲：30cc娱乐游戏大厅最新版本更新内容-网易要闻.md",
+      "displayTitle": "2026百科精讲：30cc娱乐游戏大厅最新版本更新内容-网易要闻",
+      "normalizedFilename": "2026百科精讲：30cc娱乐游戏大厅最新版本更新内容-网易要闻.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "百科精讲",
       "topic": "30cc娱乐游戏大厅最新版本更新内容",
       "title": "30cc娱乐游戏大厅最新版本更新内容",
@@ -1050,13 +1077,17 @@
       "checksum": "e7fd2d1e5e7d849a957a247c3dd992644a3184b0116a1326e61143d52f9890f1",
       "size": 14320,
       "legacy": false,
-      "canonicalFilename": "2026百科精讲：30cc娱乐游戏大厅最新版本更新内容-网易要闻.md",
-      "targetPath": null
+      "canonicalFilename": "2026百科精讲：30cc娱乐游戏大厅最新版本更新内容-网易要闻.md"
     },
     {
       "id": "2026-welcome-md-500c9e9d",
       "originalPath": "2026百科新知：鼎胜彩票-彩票登录welcome-即刻档案.md",
+      "targetPath": "docs/corpus/2026/百科新知/2026百科新知：鼎胜彩票-彩票登录welcome-即刻档案.md",
+      "displayTitle": "2026百科新知：鼎胜彩票-彩票登录welcome-即刻档案",
+      "normalizedFilename": "2026百科新知：鼎胜彩票-彩票登录welcome-即刻档案.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "百科新知",
       "topic": "鼎胜彩票-彩票登录welcome",
       "title": "鼎胜彩票-彩票登录welcome",
@@ -1065,13 +1096,17 @@
       "checksum": "3cd4608065bfcb09a965ac0b9b8ccdc849267754b4def7caed357ec9f07481e1",
       "size": 14222,
       "legacy": false,
-      "canonicalFilename": "2026百科新知：鼎胜彩票-彩票登录welcome-即刻档案.md",
-      "targetPath": null
+      "canonicalFilename": "2026百科新知：鼎胜彩票-彩票登录welcome-即刻档案.md"
     },
     {
       "id": "2026-md-5f6b18f3",
       "originalPath": "2026本周精选：发彩-登录大厅-界面瞭望.md",
+      "targetPath": "docs/corpus/2026/本周精选/2026本周精选：发彩-登录大厅-界面瞭望.md",
+      "displayTitle": "2026本周精选：发彩-登录大厅-界面瞭望",
+      "normalizedFilename": "2026本周精选：发彩-登录大厅-界面瞭望.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "本周精选",
       "topic": "发彩-登录大厅",
       "title": "发彩-登录大厅",
@@ -1080,13 +1115,17 @@
       "checksum": "fabcc1dc63725565cd8b878dd57e12cab342f5f2d718d734923e968fba14b287",
       "size": 14131,
       "legacy": false,
-      "canonicalFilename": "2026本周精选：发彩-登录大厅-界面瞭望.md",
-      "targetPath": null
+      "canonicalFilename": "2026本周精选：发彩-登录大厅-界面瞭望.md"
     },
     {
       "id": "2026-9681-app-md-2a097eaa",
       "originalPath": "2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯.md",
+      "targetPath": "docs/corpus/2026/本周看点/2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯.md",
+      "displayTitle": "2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯",
+      "normalizedFilename": "2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "本周看点",
       "topic": "凤凰彩票9681彩票APP下载安装",
       "title": "凤凰彩票9681彩票APP下载安装",
@@ -1095,13 +1134,17 @@
       "checksum": "5b10bbf9c7eff90f3a65b946f08571e1ef1df397a06717a786b24a7a5321ecfa",
       "size": 14257,
       "legacy": false,
-      "canonicalFilename": "2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯.md",
-      "targetPath": null
+      "canonicalFilename": "2026本周看点：凤凰彩票9681彩票APP下载安装-谷歌时讯.md"
     },
     {
       "id": "2026-welcome-md-6872469f",
       "originalPath": "2026本周看点：环彩网站welcome最新彩票大厅-中视财经.md",
+      "targetPath": "docs/corpus/2026/本周看点/2026本周看点：环彩网站welcome最新彩票大厅-中视财经.md",
+      "displayTitle": "2026本周看点：环彩网站welcome最新彩票大厅-中视财经",
+      "normalizedFilename": "2026本周看点：环彩网站welcome最新彩票大厅-中视财经.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "本周看点",
       "topic": "环彩网站welcome最新彩票大厅",
       "title": "环彩网站welcome最新彩票大厅",
@@ -1110,13 +1153,17 @@
       "checksum": "8c58a7565cfee60106fff5bf466df2403ab1853742c8786e14035d9505328820",
       "size": 14257,
       "legacy": false,
-      "canonicalFilename": "2026本周看点：环彩网站welcome最新彩票大厅-中视财经.md",
-      "targetPath": null
+      "canonicalFilename": "2026本周看点：环彩网站welcome最新彩票大厅-中视财经.md"
     },
     {
       "id": "2026-md-7269353c",
       "originalPath": "2026必读攻略：凤彩网彩票手机版-得物税务.md",
+      "targetPath": "docs/corpus/2026/必读攻略/2026必读攻略：凤彩网彩票手机版-得物税务.md",
+      "displayTitle": "2026必读攻略：凤彩网彩票手机版-得物税务",
+      "normalizedFilename": "2026必读攻略：凤彩网彩票手机版-得物税务.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "必读攻略",
       "topic": "凤彩网彩票手机版",
       "title": "凤彩网彩票手机版",
@@ -1125,13 +1172,17 @@
       "checksum": "659f339fb83ba5fe9975461fd7874945ae6b9de9a997e5775cc3ba6f75288c79",
       "size": 14166,
       "legacy": false,
-      "canonicalFilename": "2026必读攻略：凤彩网彩票手机版-得物税务.md",
-      "targetPath": null
+      "canonicalFilename": "2026必读攻略：凤彩网彩票手机版-得物税务.md"
     },
     {
       "id": "2026-app-apf-md-4b907304",
       "originalPath": "2026必看清单：金满地-APP安全购彩APF-爱奇艺专题.md",
+      "targetPath": "docs/corpus/2026/必看清单/2026必看清单：金满地-APP安全购彩APF-爱奇艺专题.md",
+      "displayTitle": "2026必看清单：金满地-APP安全购彩APF-爱奇艺专题",
+      "normalizedFilename": "2026必看清单：金满地-APP安全购彩APF-爱奇艺专题.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "必看清单",
       "topic": "金满地-APP安全购彩APF",
       "title": "金满地-APP安全购彩APF",
@@ -1140,13 +1191,17 @@
       "checksum": "b8c8fa4cd7fe0a2a2b3b86585aefa4b1e602ce66138a0d0f9b9dfde91d4b9c11",
       "size": 14194,
       "legacy": false,
-      "canonicalFilename": "2026必看清单：金满地-APP安全购彩APF-爱奇艺专题.md",
-      "targetPath": null
+      "canonicalFilename": "2026必看清单：金满地-APP安全购彩APF-爱奇艺专题.md"
     },
     {
       "id": "2026-md-566b2c27",
       "originalPath": "2026必看清单：九鼎国际彩票-官方大厅-优酷回放.md",
+      "targetPath": "docs/corpus/2026/必看清单/2026必看清单：九鼎国际彩票-官方大厅-优酷回放.md",
+      "displayTitle": "2026必看清单：九鼎国际彩票-官方大厅-优酷回放",
+      "normalizedFilename": "2026必看清单：九鼎国际彩票-官方大厅-优酷回放.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "必看清单",
       "topic": "九鼎国际彩票-官方大厅",
       "title": "九鼎国际彩票-官方大厅",
@@ -1155,13 +1210,17 @@
       "checksum": "7e97bb3ae4b3b0904bcbbf62d1fa3e74352167e664e536468b7a7c8e24dcc63f",
       "size": 14215,
       "legacy": false,
-      "canonicalFilename": "2026必看清单：九鼎国际彩票-官方大厅-优酷回放.md",
-      "targetPath": null
+      "canonicalFilename": "2026必看清单：九鼎国际彩票-官方大厅-优酷回放.md"
     },
     {
       "id": "2026-welcome-md-f402e055",
       "originalPath": "2026必看清单：welcome彩票登录入口地址-财经百科.md",
+      "targetPath": "docs/corpus/2026/必看清单/2026必看清单：welcome彩票登录入口地址-财经百科.md",
+      "displayTitle": "2026必看清单：welcome彩票登录入口地址-财经百科",
+      "normalizedFilename": "2026必看清单：welcome彩票登录入口地址-财经百科.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "必看清单",
       "topic": "welcome彩票登录入口地址",
       "title": "welcome彩票登录入口地址",
@@ -1170,13 +1229,17 @@
       "checksum": "63c00cd5504109ad43b512600f85c75fcd0add7b4a71bf01c84223530653192d",
       "size": 14215,
       "legacy": false,
-      "canonicalFilename": "2026必看清单：welcome彩票登录入口地址-财经百科.md",
-      "targetPath": null
+      "canonicalFilename": "2026必看清单：welcome彩票登录入口地址-财经百科.md"
     },
     {
       "id": "2026-welcome-md-993fdafb",
       "originalPath": "2026必看全攻略：吉祥购彩welcome彩票大厅-即刻慧眼.md",
+      "targetPath": "docs/corpus/2026/必看全攻略/2026必看全攻略：吉祥购彩welcome彩票大厅-即刻慧眼.md",
+      "displayTitle": "2026必看全攻略：吉祥购彩welcome彩票大厅-即刻慧眼",
+      "normalizedFilename": "2026必看全攻略：吉祥购彩welcome彩票大厅-即刻慧眼.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "必看全攻略",
       "topic": "吉祥购彩welcome彩票大厅",
       "title": "吉祥购彩welcome彩票大厅",
@@ -1185,13 +1248,17 @@
       "checksum": "12816c950194585428ba2f0249f509b8f8ab549c7c71be3e09a95466a07f186c",
       "size": 14215,
       "legacy": false,
-      "canonicalFilename": "2026必看全攻略：吉祥购彩welcome彩票大厅-即刻慧眼.md",
-      "targetPath": null
+      "canonicalFilename": "2026必看全攻略：吉祥购彩welcome彩票大厅-即刻慧眼.md"
     },
     {
       "id": "2026-md-88c588ad",
       "originalPath": "2026必看视角：乐发彩票网平台可信不-腾讯文库.md",
+      "targetPath": "docs/corpus/2026/必看视角/2026必看视角：乐发彩票网平台可信不-腾讯文库.md",
+      "displayTitle": "2026必看视角：乐发彩票网平台可信不-腾讯文库",
+      "normalizedFilename": "2026必看视角：乐发彩票网平台可信不-腾讯文库.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "必看视角",
       "topic": "乐发彩票网平台可信不",
       "title": "乐发彩票网平台可信不",
@@ -1200,13 +1267,17 @@
       "checksum": "089a310a1078103704da4c1c8e6c9f4b3d06d719f686d3517b4728c947ad3a9f",
       "size": 14208,
       "legacy": false,
-      "canonicalFilename": "2026必看视角：乐发彩票网平台可信不-腾讯文库.md",
-      "targetPath": null
+      "canonicalFilename": "2026必看视角：乐发彩票网平台可信不-腾讯文库.md"
     },
     {
       "id": "2026-md-dbbd8e02",
       "originalPath": "2026变局享破：汇彩彩票安装教程-抖音头条.md",
+      "targetPath": "docs/corpus/2026/变局享破/2026变局享破：汇彩彩票安装教程-抖音头条.md",
+      "displayTitle": "2026变局享破：汇彩彩票安装教程-抖音头条",
+      "normalizedFilename": "2026变局享破：汇彩彩票安装教程-抖音头条.md",
+      "normalized": false,
       "year": 2026,
+      "bucket": "2026",
       "section": "变局享破",
       "topic": "汇彩彩票安装教程",
       "title": "汇彩彩票安装教程",
@@ -1215,12 +1286,15 @@
       "checksum": "567956f05f8c3d1479bab5730b5a79874dc92482563f304f5cc92b3220288019",
       "size": 14166,
       "legacy": false,
-      "canonicalFilename": "2026变局享破：汇彩彩票安装教程-抖音头条.md",
-      "targetPath": null
+      "canonicalFilename": "2026变局享破：汇彩彩票安装教程-抖音头条.md"
     },
     {
       "id": "2026-md-ee51fa2c",
       "originalPath": "2026标杆解读：西湾彩票现在改版了吗-脉脉信贷.md",
+      "targetPath": "docs/corpus/2026/标杆解读/2026标杆解读：西湾彩票现在改版了吗-脉脉信贷.md",
+      "displayTitle": "2026标杆解读：西湾彩票现在改版了吗-脉脉信贷",
+      "normalizedFilename": "2026标杆解读：西湾彩票现在改版了吗-脉脉信贷.md",
+      "normalized": false,
       "year": 2026,
       "section": "标杆解读",
       "topic": "西湾彩票现在改版了吗",
