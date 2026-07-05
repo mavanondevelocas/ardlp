@@ -1,0 +1,23 @@
+{
+  "name": "corpus-migration",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Year/section corpus layout migration, Unicode NFC normalization, and redirect map tooling",
+  "exports": {
+    "./layout": "./layout.mjs",
+    "./redirects": "./redirects.mjs",
+    "./migrate": "./migrate.mjs",
+    "./cli": "./cli.mjs"
+  },
+  "scripts": {
+    "plan": "CORPUS_MIGRATION_CLI=1 node cli.mjs plan",
+    "apply": "CORPUS_MIGRATION_CLI=1 node cli.mjs apply",
+    "rollback": "CORPUS_MIGRATION_CLI=1 node cli.mjs rollback",
+    "verify": "CORPUS_MIGRATION_CLI=1 node cli.mjs verify",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
