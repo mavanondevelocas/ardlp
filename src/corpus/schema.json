@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ardlp.local/schemas/corpus.schema.json",
+  "title": "ARDLP Corpus Metadata and Manifest Schema",
+  "description": "Schema for extracted Markdown metadata and manifest entries. Validation is performed by src/corpus/schema.mjs without external dependencies.",
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[^\\s#\\u0000-\\u001f\\u007f]+$"
+    },
+    "tagList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/tag" },
+      "uniqueItems": true
+    },
+    "year": {
+      "type": ["integer", "null"],
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "corpusMetadata": {
+      "type": "object",
+      "required": ["section", "topic", "title", "source", "tags"],
+      "additionalProperties": false,
+      "properties": {
+        "year": { "$ref": "#/$defs/year" },
+        "section": { "$ref": "#/$defs/nonEmptyString" },
+        "topic": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "source": { "$ref": "#/$defs/nonEmptyString" },
+        "tags": { "$ref": "#/$defs/tagList" },
+        "contentTitle": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "displayTitle": { "$ref": "#/$defs/nonEmptyString" },
+        "legacy": { "type": "boolean" }
+      }
+    },
+    "manifestEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "originalPath",
+        "targetPath",
+        "year",
+        "section",
+        "topic",
+        "title",
+        "source",
+        "checksum",
+        "size",
+        "legacy",
+        "canonicalFilename"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "originalPath": { "$ref": "#/$defs/nonEmptyString" },
+        "targetPath": { "$ref": "#/$defs/nonEmptyString" },
+        "displayTitle": { "$ref": "#/$defs/nonEmptyString" },
+        "normalizedFilename": { "$ref": "#/$defs/nonEmptyString" },
+        "normalized": { "type": "boolean" },
+        "year": { "$ref": "#/$defs/year" },
+        "bucket": { "$ref": "#/$defs/nonEmptyString" },
+        "section": { "$ref": "#/$defs/nonEmptyString" },
+        "topic": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "source": { "$ref": "#/$defs/nonEmptyString" },
+        "contentTitle": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "tags": { "$ref": "#/$defs/tagList" },
+        "checksum": { "$ref": "#/$defs/checksum" },
+        "size": { "type": "integer", "minimum": 0 },
+        "legacy": { "type": "boolean" },
+        "canonicalFilename": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "manifestSummary": {
+      "type": "object",
+      "required": ["totalMarkdown", "indexed", "failed", "legacy"],
+      "additionalProperties": true,
+      "properties": {
+        "totalMarkdown": { "type": "integer", "minimum": 0 },
+        "indexed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "legacy": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["schemaVersion", "contractVersion", "generatedAt", "rootDir", "summary", "entries"],
+      "additionalProperties": true,
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 2 },
+        "contractVersion": { "type": "integer", "const": 1 },
+        "layoutVersion": { "type": "integer", "const": 2 },
+        "generatedAt": { "type": "string", "minLength": 1 },
+        "rootDir": { "type": "string", "minLength": 1 },
+        "summary": { "$ref": "#/$defs/manifestSummary" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/manifestEntry" }
+        },
+        "errors": { "type": "array" }
+      }
+    }
+  },
+  "$ref": "#/$defs/manifest"
+}
