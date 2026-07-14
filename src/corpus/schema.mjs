@@ -67,3 +67,69 @@ function resolveRef(ref, schema) {
   return schema.$defs?.[ref.slice('#/$defs/'.length)] ?? null;
 }
 
+function check(value, definition, schema, path, issues) {
+  if (definition.$ref) {
+    check(value, resolveRef(definition.$ref, schema), schema, path, issues);
+    return;
+  }
+  if (definition.const !== undefined && value !== definition.const) {
+    issues.push({ path, keyword: 'const', message: `Expected ${JSON.stringify(definition.const)}, got ${JSON.stringify(value)}` });
+    return;
+  }
+  const types = Array.isArray(definition.type) ? definition.type : definition.type ? [definition.type] : [];
+  if (types.length > 0 && !types.some((type) => matchesType(value, type))) {
+    issues.push({ path, keyword: 'type', message: `Expected ${types.join(' | ')}, got ${describe(value)}` });
+    return;
+  }
+  if (typeof value === 'object' && value !== null) {
+    if (Array.isArray(value)) {
+      if (definition.items) {
+        for (let i = 0; i < value.length; i += 1) {
+          check(value[i], definition.items, schema, [...path, i], issues);
+        }
+      }
+      if (definition.uniqueItems) {
+        const seen = new Set();
+        for (const item of value) {
+          const key = JSON.stringify(item);
+          if (seen.has(key)) {
+            issues.push({ path, keyword: 'uniqueItems', message: `Duplicate array item: ${key}` });
+          }
+          seen.add(key);
+        }
+      }
+    } else {
+      if (Array.isArray(definition.required)) {
+        for (const field of definition.required) {
+          if (!Object.hasOwn(value, field)) {
+            issues.push({ path: [...path, field], keyword: 'required', message: `Missing required field "${field}"` });
+          }
+        }
+      }
+      const properties = definition.properties ?? {};
+      for (const [field, fieldValue] of Object.entries(value)) {
+        if (properties[field]) {
+          check(fieldValue, properties[field], schema, [...path, field], issues);
+        } else if (definition.additionalProperties === false) {
+          issues.push({ path: [...path, field], keyword: 'additionalProperties', message: `Unexpected field "${field}"` });
+        }
+      }
+    }
+  }
+  if (typeof value === 'string') {
+    if (definition.minLength !== undefined && value.length < definition.minLength) {
+      issues.push({ path, keyword: 'minLength', message: `String shorter than ${definition.minLength} characters` });
+    }
+    if (definition.pattern !== undefined && !new RegExp(definition.pattern, 'u').test(value)) {
+      issues.push({ path, keyword: 'pattern', message: `String does not match ${definition.pattern}` });
+    }
+  }
+  if (typeof value === 'number') {
+    if (definition.minimum !== undefined && value < definition.minimum) {
+      issues.push({ path, keyword: 'minimum', message: `Number below minimum ${definition.minimum}` });
+    }
+    if (definition.maximum !== undefined && value > definition.maximum) {
+      issues.push({ path, keyword: 'maximum', message: `Number above maximum ${definition.maximum}` });
+    }
+  }
+}
