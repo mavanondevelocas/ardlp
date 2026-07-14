@@ -61,3 +61,9 @@ export function validateMetadata(value, definitionRef = '#/$defs/corpusMetadata'
   check(value, definition, schema, [], issues);
   return { ok: issues.length === 0, issues };
 }
+
+function resolveRef(ref, schema) {
+  if (!ref.startsWith('#/$defs/')) return null;
+  return schema.$defs?.[ref.slice('#/$defs/'.length)] ?? null;
+}
+
