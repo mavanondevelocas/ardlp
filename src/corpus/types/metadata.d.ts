@@ -26,3 +26,14 @@ export interface CorpusMetadata {
   /** True when year is null. */
   legacy?: boolean;
 }
+
+export interface FrontMatter {
+  [key: string]: string | number | string[] | null;
+}
+
+export interface ParseCorpusDocumentOptions {
+  /** Bare basename of the migrated Markdown file; enables cross-field consistency checks. */
+  filename?: string;
+  /** Fail on conflicts between front matter and filename metadata (default: true). */
+  strict?: boolean;
+}
