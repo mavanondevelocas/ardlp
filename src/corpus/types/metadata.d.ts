@@ -37,3 +37,21 @@ export interface ParseCorpusDocumentOptions {
   /** Fail on conflicts between front matter and filename metadata (default: true). */
   strict?: boolean;
 }
+
+export interface ParseCorpusDocumentResult {
+  metadata: CorpusMetadata;
+  frontMatter: FrontMatter;
+  heading: string | null;
+  /** Markdown body after any front-matter block. */
+  body: string;
+  /** Bare basename supplied by the caller, if any. */
+  originalPath: string | null;
+}
+
+export type SchemaIssuePath = (string | number)[];
+
+export interface SchemaIssue {
+  path: SchemaIssuePath;
+  keyword: string;
+  message: string;
+}
