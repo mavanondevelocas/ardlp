@@ -55,3 +55,29 @@ export interface SchemaIssue {
   keyword: string;
   message: string;
 }
+
+export interface SchemaValidationResult {
+  ok: boolean;
+  issues: SchemaIssue[];
+}
+
+export interface CorpusManifestEntry {
+  id: string;
+  originalPath: string;
+  targetPath: string;
+  displayTitle?: string;
+  normalizedFilename?: string;
+  normalized?: boolean;
+  year: CorpusYear;
+  bucket?: string;
+  section: string;
+  topic: string;
+  title: string;
+  source: string;
+  contentTitle?: string | null;
+  tags?: string[];
+  checksum: string;
+  size: number;
+  legacy: boolean;
+  canonicalFilename: string;
+}
